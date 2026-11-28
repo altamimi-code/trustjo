@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="TrustJo — منصة تقييم الخدمات والمهن في الأردن. تقييمات حقيقية موثقة من زبائن حقيقيين.">
+<title>TrustJo — ابحث عن خدمة موثوقة في الأردن</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-icon">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2L12.5 7.5H18L13.5 11L15.5 17L10 13.5L4.5 17L6.5 11L2 7.5H7.5L10 2Z" fill="#fff"/></svg>
+      </div>
+      <span class="logo-text">TrustJo</span>
+      <span style="font-size:10px;color:#00b67a;letter-spacing:1px;line-height:1">★★★★★</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">الرئيسية</a>
+      <a href="#categories" class="nav-link">التخصصات</a>
+    </div>
+    <div class="nav-actions">
+      <a href="login.html" class="btn-ghost">تسجيل الدخول</a>
+      <a href="register-business.html" class="btn-primary">أضف نشاطك التجاري</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <h1 class="hero-title">ابحث عن أفضل الخدمات في الأردن</h1>
+    <p class="hero-sub">تقييمات حقيقية موثقة من زبائن حقيقيين — أطباء، محامين، كهربائيين، وأكثر</p>
+    <div class="search-bar">
+      <div class="search-field">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="9" cy="9" r="6" stroke="#9CA3AF" stroke-width="1.8"/><path d="M14 14L18 18" stroke="#9CA3AF" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <input type="text" id="searchInput" placeholder="ما نوع الخدمة اللي تبحث عنها؟" autocomplete="off">
+      </div>
+      <div class="search-divider"></div>
+      <div class="search-location">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1.5C5.5 1.5 3.5 3.5 3.5 6C3.5 9.5 8 14.5 8 14.5C8 14.5 12.5 9.5 12.5 6C12.5 3.5 10.5 1.5 8 1.5Z" stroke="#9CA3AF" stroke-width="1.5"/><circle cx="8" cy="6" r="1.5" stroke="#9CA3AF" stroke-width="1.5"/></svg>
+        <select id="govSelect">
+          <option value="">كل الأردن</option>
+          <option value="amman">عمان</option>
+          <option value="irbid">إربد</option>
+          <option value="zarqa">الزرقاء</option>
+          <option value="aqaba">العقبة</option>
+          <option value="mafraq">المفرق</option>
+          <option value="karak">الكرك</option>
+          <option value="madaba">مادبا</option>
+          <option value="jerash">جرش</option>
+          <option value="ajloun">عجلون</option>
+          <option value="tafilah">الطفيلة</option>
+          <option value="maan">معان</option>
+          <option value="balqa">البلقاء</option>
+        </select>
+      </div>
+      <button class="search-btn" onclick="doSearch()">بحث</button>
+    </div>
+    <div class="hero-tags">
+      <button class="tag-btn" onclick="quickSearch('كهربائي')">كهربائي</button>
+      <button class="tag-btn" onclick="quickSearch('طبيب')">طبيب</button>
+      <button class="tag-btn" onclick="quickSearch('محامي')">محامي</button>
+      <button class="tag-btn" onclick="quickSearch('حلاق')">حلاق</button>
+      <button class="tag-btn" onclick="quickSearch('سباك')">سباك</button>
+      <button class="tag-btn" onclick="quickSearch('ميكانيكي')">ميكانيكي</button>
+      <button class="tag-btn" onclick="quickSearch('معلم')">معلم خصوصي</button>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-item"><span class="stat-num">+4,200</span><span class="stat-lbl">نشاط تجاري مسجل</span></div>
+    <div class="stat-sep"></div>
+    <div class="stat-item"><span class="stat-num">+18,000</span><span class="stat-lbl">تقييم موثق</span></div>
+    <div class="stat-sep"></div>
+    <div class="stat-item"><span class="stat-num">12</span><span class="stat-lbl">محافظة</span></div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section" id="categories">
+  <div class="container">
+    <h2 class="section-title">تصفح حسب التخصص</h2>
+    <div class="categories-grid">
+      <a href="search.html?cat=doctors" class="cat-card">
+        <div class="cat-icon" style="background:#EFF6FF">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M14 4C10.7 4 8 6.7 8 10C8 12.8 9.8 15.2 12.3 16.1V18H15.7V16.1C18.2 15.2 20 12.8 20 10C20 6.7 17.3 4 14 4ZM11.5 10.5H10V9H11.5V7.5H13V9H14.5V10.5H13V12H11.5V10.5Z" stroke="#1D6EBF" stroke-width="1.5" fill="none"/><path d="M10 19H18V23H10V19Z" stroke="#1D6EBF" stroke-width="1.5" fill="none" stroke-linejoin="round"/></svg>
+        </div>
+        <span class="cat-name">أطباء وعيادات</span>
+        <span class="cat-count">+1,240</span>
+      </a>
+      <a href="search.html?cat=lawyers" class="cat-card">
+        <div class="cat-icon" style="background:#F5F3FF">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M14 3L4 8V14C4 19.5 8.4 24.5 14 26C19.6 24.5 24 19.5 24 14V8L14 3Z" stroke="#7C3AED" stroke-width="1.5" fill="none" stroke-linejoin="round"/></svg>
+        </div>
+        <span class="cat-name">محامون</span>
+        <span class="cat-count">+380</span>
+      </a>
+      <a href="search.html?cat=electricians" class="cat-card">
+        <div class="cat-icon" style="background:#FFFBEB">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M12 3L5 15H12L11 25L23 11H16L17 3H12Z" stroke="#D97706" stroke-width="1.5" fill="none" stroke-linejoin="round"/></svg>
+        </div>
+        <span class="cat-name">كهربائيون</span>
+        <span class="cat-count">+620</span>
+      </a>
+      <a href="search.html?cat=plumbers" class="cat-card">
+        <div class="cat-icon" style="background:#ECFDF5">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M14 4C11.8 4 10 5.8 10 8C10 10 11.5 11.7 13.5 12V13H10V15H18V13H14.5V12C16.5 11.7 18 10 18 8C18 5.8 16.2 4 14 4Z" stroke="#059669" stroke-width="1.5" fill="none"/><path d="M10 16V24H14V20H14V24H18V16H10Z" stroke="#059669" stroke-width="1.5" fill="none" stroke-linejoin="round"/></svg>
+        </div>
+        <span class="cat-name">سباكون</span>
+        <span class="cat-count">+445</span>
+      </a>
+      <a href="search.html?cat=barbers" class="cat-card">
+        <div class="cat-icon" style="background:#FFF1F2">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M9 5C9 5 7 10 10 14C10 14 8 16 9 20M19 5C19 5 21 10 18 14C18 14 20 16 19 20" stroke="#E11D48" stroke-width="1.5" stroke-linecap="round"/><path d="M14 10V22" stroke="#E11D48" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <span class="cat-name">حلاقون ومصففو شعر</span>
+        <span class="cat-count">+890</span>
+      </a>
+      <a href="search.html?cat=mechanics" class="cat-card">
+        <div class="cat-icon" style="background:#F0FDF4">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="10" stroke="#16A34A" stroke-width="1.5"/><circle cx="14" cy="14" r="4" stroke="#16A34A" stroke-width="1.5"/></svg>
+        </div>
+        <span class="cat-name">ميكانيكيون</span>
+        <span class="cat-count">+320</span>
+      </a>
+      <a href="search.html?cat=tutors" class="cat-card">
+        <div class="cat-icon" style="background:#F0F9FF">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M14 4L4 9L14 14L24 9L14 4Z" stroke="#0369A1" stroke-width="1.5" stroke-linejoin="round"/><path d="M4 14L14 19L24 14M4 19L14 24L24 19" stroke="#0369A1" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        </div>
+        <span class="cat-name">معلمون خصوصيون</span>
+        <span class="cat-count">+710</span>
+      </a>
+      <a href="search.html?cat=restaurants" class="cat-card">
+        <div class="cat-icon" style="background:#FFF7ED">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M9 4V12C9 14.2 10.8 16 13 16V24M15 4V24M19 4V10C19 11.1 18.1 12 17 12H15" stroke="#C2410C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <span class="cat-name">مطاعم ومحلات</span>
+        <span class="cat-count">+950</span>
+      </a>
+      <a href="search.html?cat=designers" class="cat-card">
+        <div class="cat-icon" style="background:#FDF4FF">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="10" stroke="#9333EA" stroke-width="1.5"/><path d="M10 18C10 18 11 14 14 14C17 14 18 10 18 10" stroke="#9333EA" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <span class="cat-name">مصممون وطباعة</span>
+        <span class="cat-count">+280</span>
+      </a>
+      <a href="search.html?cat=accountants" class="cat-card">
+        <div class="cat-icon" style="background:#FEFCE8">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="6" y="4" width="16" height="20" rx="2" stroke="#A16207" stroke-width="1.5"/><path d="M10 9H18M10 13H18M10 17H14" stroke="#A16207" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <span class="cat-name">محاسبون وماليون</span>
+        <span class="cat-count">+195</span>
+      </a>
+    </div>
+    <div style="text-align:center;margin-top:32px">
+      <a href="search.html" class="btn-outline">عرض كل التخصصات</a>
+    </div>
+  </div>
+</section>
+
+<!-- TOP RATED -->
+<section class="section section-gray">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">الأعلى تقييماً</h2>
+      <a href="search.html" class="see-all">عرض الكل ←</a>
+    </div>
+    <div class="businesses-grid" id="topRatedGrid">
+      <!-- filled by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section how-it-works">
+  <div class="container">
+    <h2 class="section-title" style="color:#fff">كيف يشتغل TrustJo؟</h2>
+    <p class="section-sub" style="color:rgba(255,255,255,0.75)">ثلاث خطوات بس</p>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">١</div>
+        <div class="step-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><circle cx="14" cy="14" r="9" stroke="#6BAED6" stroke-width="2"/><path d="M21 21L28 28" stroke="#6BAED6" stroke-width="2" stroke-linecap="round"/></svg>
+        </div>
+        <h3>ابحث عن الخدمة</h3>
+        <p>اكتب ما تحتاجه واختار منطقتك أو محافظتك في الأردن</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">٢</div>
+        <div class="step-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M16 3L19.5 11.5H28L21.5 16.5L24 25L16 20L8 25L10.5 16.5L4 11.5H12.5L16 3Z" stroke="#6BAED6" stroke-width="2" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>شوف التقييمات</h3>
+        <p>كل تقييم موثق بصورة أو فاتورة — صفر تقييمات وهمية</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">٣</div>
+        <div class="step-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M8 16L13 21L24 10" stroke="#6BAED6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>تواصل مع الأفضل</h3>
+        <p>تواصل مباشرة مع مقدم الخدمة اللي يناسبك وخلص شغلك</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section cta-section">
+  <div class="container" style="text-align:center">
+    <h2 style="font-size:32px;font-weight:800;margin:0 0 12px">هل عندك نشاط تجاري؟</h2>
+    <p style="font-size:17px;color:#6B7280;margin:0 0 32px">سجّل الآن مجاناً وابدأ تبني سمعتك الإلكترونية في الأردن</p>
+    <a href="register-business.html" class="btn-primary" style="font-size:17px;padding:16px 40px">سجّل نشاطك مجاناً</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">
+        <div class="logo-icon"><svg width="18" height="18" viewBox="0 0 20 20" fill="none"><path d="M10 2L12.5 7.5H18L13.5 11L15.5 17L10 13.5L4.5 17L6.5 11L2 7.5H7.5L10 2Z" fill="#fff"/></svg></div>
+        <span class="logo-text" style="color:#fff">TrustJo</span>
+      </a>
+      <p style="color:#9CA3AF;font-size:14px;margin-top:12px">ثق بمن يستاهل</p>
+    </div>
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4>الموقع</h4>
+        <a href="index.html">الرئيسية</a>
+        <a href="search.html">البحث</a>
+        <a href="register-business.html">أضف نشاطك</a>
+      </div>
+      <div class="footer-col">
+        <h4>الحساب</h4>
+        <a href="login.html">تسجيل الدخول</a>
+        <a href="register-business.html">تسجيل (شركة)</a>
+        <a href="register-customer.html">تسجيل (زبون)</a>
+      </div>
+      <div class="footer-col">
+        <h4>قانوني</h4>
+        <a href="#">سياسة الخصوصية</a>
+        <a href="#">شروط الاستخدام</a>
+        <a href="#">تواصل معنا</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 TrustJo — جميع الحقوق محفوظة</span>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script>
+// Render top rated
+document.addEventListener('DOMContentLoaded', function() {
+  const grid = document.getElementById('topRatedGrid');
+  if (grid && typeof DB !== 'undefined' && typeof businessCard === 'function') {
+    const top = DB.businesses.slice(0, 6);
+    grid.innerHTML = top.map(b => businessCard(b)).join('');
+  }
+});
+
+function doSearch() {
+  const q = document.getElementById('searchInput').value.trim();
+  const g = document.getElementById('govSelect').value;
+  let url = 'search.html?';
+  if(q) url += 'q='+encodeURIComponent(q)+'&';
+  if(g) url += 'gov='+encodeURIComponent(g);
+  window.location.href = url;
+}
+function quickSearch(q) {
+  document.getElementById('searchInput').value = q;
+  doSearch();
+}
+document.getElementById('searchInput').addEventListener('keydown', e => { if(e.key==='Enter') doSearch(); });
+</script>
+</body>
+</html>
