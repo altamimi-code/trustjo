@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تسجيل الدخول – TrustJo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <span class="logo-text">TrustJo</span>
+    </a>
+  </div>
+</nav>
+
+<div class="form-page">
+  <div class="form-box">
+    <!-- TABS -->
+    <div style="display:flex;border-bottom:2px solid #E5E8EF;margin-bottom:28px">
+      <button class="admin-tab active" id="tabCustomer" onclick="switchTab('customer')">🧑 تسجيل دخول زبون</button>
+      <button class="admin-tab" id="tabBusiness" onclick="switchTab('business')">🏪 تسجيل دخول نشاط تجاري</button>
+    </div>
+
+    <div id="customerForm">
+      <div class="form-title">أهلاً بك في TrustJo</div>
+      <div class="form-sub">سجّل دخولك لكتابة تقييماتك وطلب الخدمات</div>
+      <div id="customerError" class="alert alert-error" style="display:none"></div>
+      <div class="form-group">
+        <label class="form-label">رقم الهاتف</label>
+        <input type="tel" class="form-input" id="customerPhone" placeholder="07X XXX XXXX">
+      </div>
+      <div class="form-group">
+        <label class="form-label">كلمة المرور</label>
+        <div style="position:relative">
+          <input type="password" class="form-input" id="customerPass" placeholder="••••••••">
+          <button onclick="togglePass('customerPass')" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:#9CA3AF;font-size:16px">👁</button>
+        </div>
+      </div>
+      <button class="form-btn" onclick="loginCustomer()">تسجيل الدخول</button>
+      <div class="form-divider">أو</div>
+      <div style="text-align:center">
+        <div style="font-size:14px;color:#6B7280;margin-bottom:12px">تسجيل دخول سريع بـ OTP</div>
+        <div style="display:flex;gap:8px">
+          <input type="tel" class="form-input" id="otpPhone" placeholder="رقم هاتفك" style="flex:1">
+          <button onclick="sendOTP()" style="background:#F3F4F6;border:1.5px solid #E5E8EF;border-radius:9px;padding:0 16px;font-family:'Tajawal',sans-serif;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap">إرسال رمز</button>
+        </div>
+        <div id="otpBox" style="display:none;margin-top:12px">
+          <input type="text" class="form-input" id="otpCode" placeholder="أدخل الرمز المكوّن من 6 أرقام" style="text-align:center;letter-spacing:6px;font-size:20px;margin-bottom:8px">
+          <button class="form-btn" onclick="verifyOTP()">تحقق وادخل</button>
+        </div>
+      </div>
+      <div class="form-footer">ليس لديك حساب؟ <a href="register-customer.html">سجّل مجاناً</a></div>
+    </div>
+
+    <div id="businessForm" style="display:none">
+      <div class="form-title">لوحة تحكم نشاطك التجاري</div>
+      <div class="form-sub">تسجيل دخول أصحاب الأعمال المسجلين</div>
+      <div id="businessError" class="alert alert-error" style="display:none"></div>
+      <div class="form-group">
+        <label class="form-label">البريد الإلكتروني أو رقم الهاتف</label>
+        <input type="text" class="form-input" id="bizUser" placeholder="email@example.com أو 07X XXX XXXX">
+      </div>
+      <div class="form-group">
+        <label class="form-label">كلمة المرور</label>
+        <div style="position:relative">
+          <input type="password" class="form-input" id="bizPass" placeholder="••••••••">
+          <button onclick="togglePass('bizPass')" style="position:absolute;left:14px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:#9CA3AF;font-size:16px">👁</button>
+        </div>
+      </div>
+      <div style="text-align:left;margin-bottom:20px"><a href="#" style="font-size:13px;color:#1D6EBF">نسيت كلمة المرور؟</a></div>
+      <button class="form-btn" onclick="loginBusiness()">دخول</button>
+      <div class="form-footer">نشاطك التجاري غير مسجل؟ <a href="register-business.html">سجّل مجاناً الآن</a></div>
+    </div>
+
+    <!-- ADMIN HINT -->
+    <div style="margin-top:24px;padding:12px;background:#F9FAFB;border-radius:10px;text-align:center">
+      <span style="font-size:12px;color:#9CA3AF">لوحة الإدارة؟ </span>
+      <a href="admin/index.html" style="font-size:12px;color:#1D6EBF;font-weight:600">ادخل هنا</a>
+    </div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script>
+function switchTab(tab) {
+  document.getElementById('customerForm').style.display = tab === 'customer' ? 'block' : 'none';
+  document.getElementById('businessForm').style.display = tab === 'business' ? 'block' : 'none';
+  document.getElementById('tabCustomer').classList.toggle('active', tab === 'customer');
+  document.getElementById('tabBusiness').classList.toggle('active', tab === 'business');
+}
+
+function togglePass(id) {
+  const el = document.getElementById(id);
+  el.type = el.type === 'password' ? 'text' : 'password';
+}
+
+function loginCustomer() {
+  const phone = document.getElementById('customerPhone').value.trim();
+  const pass = document.getElementById('customerPass').value;
+  if (!phone || !pass) { showErr('customerError', 'أدخل رقم الهاتف وكلمة المرور'); return; }
+  // Simulate login success
+  showToast('✅ تم تسجيل دخولك بنجاح!');
+  setTimeout(() => location.href = 'index.html', 1200);
+}
+
+function loginBusiness() {
+  const user = document.getElementById('bizUser').value.trim();
+  const pass = document.getElementById('bizPass').value;
+  if (!user || !pass) { showErr('businessError', 'أدخل بيانات الدخول'); return; }
+  showToast('✅ تم تسجيل دخولك!');
+  setTimeout(() => location.href = 'index.html', 1200);
+}
+
+function sendOTP() {
+  const phone = document.getElementById('otpPhone').value.trim();
+  if (!phone) return showToast('⚠️ أدخل رقم هاتفك');
+  document.getElementById('otpBox').style.display = 'block';
+  showToast('📱 تم إرسال رمز التحقق إلى ' + phone);
+}
+
+function verifyOTP() {
+  const code = document.getElementById('otpCode').value.trim();
+  if (code.length < 4) return showToast('⚠️ أدخل رمز التحقق');
+  showToast('✅ تم التحقق وتسجيل الدخول!');
+  setTimeout(() => location.href = 'index.html', 1200);
+}
+
+function showErr(id, msg) {
+  const el = document.getElementById(id);
+  el.textContent = msg; el.style.display = 'block';
+}
+</script>
+</body>
+</html>

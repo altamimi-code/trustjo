@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تسجيل نشاط تجاري – TrustJo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <span class="logo-text">TrustJo</span>
+    </a>
+    <div class="nav-actions" style="margin-right:auto">
+      <a href="login.html" class="btn-ghost">تسجيل الدخول</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO BANNER -->
+<div style="background:linear-gradient(135deg,#1D6EBF,#1245A0);padding:48px 32px;text-align:center;color:#fff">
+  <div style="font-size:36px;font-weight:900;margin-bottom:10px">سجّل نشاطك التجاري مجاناً</div>
+  <div style="font-size:17px;opacity:.85;margin-bottom:28px">ابدأ بجمع تقييمات حقيقية وكن أول من يظهر للزبائن في منطقتك</div>
+  <div style="display:flex;justify-content:center;gap:32px;flex-wrap:wrap">
+    <div style="display:flex;align-items:center;gap:8px"><span style="font-size:20px">✅</span><span>مجاني للأبد</span></div>
+    <div style="display:flex;align-items:center;gap:8px"><span style="font-size:20px">✅</span><span>ظهور فوري للزبائن</span></div>
+    <div style="display:flex;align-items:center;gap:8px"><span style="font-size:20px">✅</span><span>تقييمات موثوقة ومحمية</span></div>
+  </div>
+</div>
+
+<div style="max-width:720px;margin:0 auto;padding:48px 32px">
+  <!-- STEPS INDICATOR -->
+  <div class="reg-steps" style="margin-bottom:40px">
+    <div class="reg-step">
+      <div class="step-circle active" id="sc1">1</div>
+      <div class="step-label active" id="sl1">معلومات النشاط</div>
+      <div class="step-connector" id="con1"></div>
+    </div>
+    <div class="reg-step">
+      <div class="step-circle" id="sc2">2</div>
+      <div class="step-label" id="sl2">معلومات المسؤول</div>
+      <div class="step-connector" id="con2"></div>
+    </div>
+    <div class="reg-step">
+      <div class="step-circle" id="sc3">3</div>
+      <div class="step-label" id="sl3">التحقق والإرسال</div>
+    </div>
+  </div>
+
+  <div style="background:#fff;border:1.5px solid #E5E8EF;border-radius:20px;padding:40px">
+
+    <!-- STEP 1 -->
+    <div id="step1">
+      <div class="form-title">معلومات نشاطك التجاري</div>
+      <div class="form-sub">هذه المعلومات ستظهر على صفحتك العامة</div>
+
+      <div class="form-group">
+        <label class="form-label">اسم النشاط التجاري / العيادة / المكتب</label>
+        <input type="text" class="form-input" id="bizName" placeholder="مثال: عيادة الدكتور أحمد، صالون الربيع">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">التصنيف</label>
+        <select class="form-select" id="bizCat">
+          <option value="">اختر تصنيف نشاطك</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">التخصص (وصف مختصر)</label>
+        <input type="text" class="form-input" id="bizSpec" placeholder="مثال: طب عام وأسرة، كهرباء منزلية، حلاقة رجالية">
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">المحافظة</label>
+          <select class="form-select" id="bizGov" onchange="updateAreas()">
+            <option value="">اختر المحافظة</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">المنطقة / الحي</label>
+          <select class="form-select" id="bizArea">
+            <option value="">اختر المنطقة</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">العنوان التفصيلي</label>
+        <input type="text" class="form-input" id="bizAddress" placeholder="الشارع، المبنى، الطابق، أقرب معلم">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">وصف النشاط</label>
+        <textarea class="form-textarea" id="bizDesc" placeholder="اكتب وصفاً جذاباً لنشاطك، خبراتك، وما يميزك عن غيرك..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">الخدمات المقدمة (افصل بفاصلة)</label>
+        <input type="text" class="form-input" id="bizServices" placeholder="مثال: كشف طبي، تطعيمات، فحوصات مخبرية">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">شعار النشاط / صورة الغلاف (اختياري)</label>
+        <div class="upload-zone upload-zone-sm" onclick="document.getElementById('logoFile').click()">
+          <span id="logoText">📷 ارفع شعارك أو صورتك الرسمية</span>
+        </div>
+        <input type="file" id="logoFile" style="display:none" accept="image/*" onchange="document.getElementById('logoText').textContent='✅ ' + this.files[0].name">
+      </div>
+
+      <button class="form-btn" onclick="step1Next()">التالي</button>
+    </div>
+
+    <!-- STEP 2 -->
+    <div id="step2" style="display:none">
+      <div class="form-title">معلومات المسؤول والتواصل</div>
+      <div class="form-sub">هذه المعلومات ستظهر للزبائن للتواصل معك</div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">اسم المسؤول</label>
+          <input type="text" class="form-input" id="ownerName" placeholder="اسمك الكامل">
+        </div>
+        <div class="form-group">
+          <label class="form-label">صفته</label>
+          <input type="text" class="form-input" id="ownerTitle" placeholder="صاحب العمل / مدير / طبيب">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">رقم الهاتف الظاهر للعملاء</label>
+        <input type="tel" class="form-input" id="bizPhone" placeholder="07X XXX XXXX أو 06 XXX XXXX">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">رقم واتساب (اختياري)</label>
+        <input type="tel" class="form-input" id="bizWhatsapp" placeholder="07X XXX XXXX">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">البريد الإلكتروني (اختياري)</label>
+        <input type="email" class="form-input" id="bizEmail" placeholder="email@example.com">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">ساعات العمل</label>
+        <input type="text" class="form-input" id="bizHours" placeholder="مثال: السبت–الخميس: 9ص–1م، 4م–8م">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">كلمة مرور الحساب</label>
+        <input type="password" class="form-input" id="ownerPass" placeholder="8 أحرف على الأقل">
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">تأكيد كلمة المرور</label>
+        <input type="password" class="form-input" id="ownerPass2" placeholder="أعد الكتابة">
+      </div>
+
+      <div style="display:flex;gap:12px">
+        <button onclick="goStep(1)" style="flex:1;background:#F3F4F6;color:#374151;border:1.5px solid #E5E8EF;border-radius:10px;padding:14px;font-size:15px;font-weight:600;cursor:pointer;font-family:'Tajawal',sans-serif">رجوع</button>
+        <button class="form-btn" style="flex:2" onclick="step2Next()">التالي – التحقق والإرسال</button>
+      </div>
+    </div>
+
+    <!-- STEP 3 -->
+    <div id="step3" style="display:none">
+      <div class="form-title">التحقق والإرسال</div>
+      <div class="form-sub">خطوة أخيرة قبل إرسال طلبك للمراجعة</div>
+
+      <div class="alert alert-warn">
+        ℹ️ ستُراجع الإدارة طلبك خلال 24 ساعة. بعد الموافقة ستظهر صفحتك على المنصة.
+      </div>
+
+      <!-- Summary -->
+      <div style="background:#F9FAFB;border-radius:12px;padding:20px;margin-bottom:24px">
+        <div style="font-size:15px;font-weight:700;margin-bottom:12px">ملخص طلبك:</div>
+        <div id="summaryContent" style="font-size:14px;color:#374151;line-height:2"></div>
+      </div>
+
+      <div class="form-group">
+        <div style="font-size:15px;font-weight:700;margin-bottom:8px">التحقق برقم الهاتف (OTP)</div>
+        <div style="color:#6B7280;font-size:14px;margin-bottom:12px">سيُرسل رمز تحقق إلى رقمك <strong id="verifyPhone"></strong></div>
+        <div style="display:flex;gap:8px;margin-bottom:12px">
+          <input type="text" class="form-input" id="finalOTP" placeholder="أدخل الرمز" maxlength="6" style="text-align:center;letter-spacing:6px;font-size:20px;font-weight:700">
+          <button onclick="sendFinalOTP()" style="background:#F3F4F6;border:1.5px solid #E5E8EF;border-radius:9px;padding:0 16px;font-family:'Tajawal',sans-serif;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap">إرسال رمز</button>
+        </div>
+      </div>
+
+      <div class="checkbox-row">
+        <input type="checkbox" id="termsCheck">
+        <label for="termsCheck">أؤكد أن المعلومات المقدمة صحيحة، وأوافق على <a href="#" style="color:#1D6EBF">شروط الاستخدام</a> و<a href="#" style="color:#1D6EBF">سياسة التقييمات</a></label>
+      </div>
+
+      <div style="display:flex;gap:12px;margin-top:16px">
+        <button onclick="goStep(2)" style="flex:1;background:#F3F4F6;color:#374151;border:1.5px solid #E5E8EF;border-radius:10px;padding:14px;font-size:15px;font-weight:600;cursor:pointer;font-family:'Tajawal',sans-serif">رجوع</button>
+        <button class="form-btn" style="flex:2" onclick="submitBusiness()">إرسال الطلب للمراجعة</button>
+      </div>
+    </div>
+
+    <!-- SUCCESS -->
+    <div id="success" style="display:none;text-align:center;padding:24px 0">
+      <div style="font-size:72px;margin-bottom:16px">🎉</div>
+      <div style="font-size:26px;font-weight:800;margin-bottom:12px">تم إرسال طلبك!</div>
+      <div style="color:#6B7280;font-size:16px;margin-bottom:8px">سيراجع فريق TrustJo طلبك خلال 24 ساعة.</div>
+      <div style="color:#6B7280;font-size:15px;margin-bottom:32px">ستصلك رسالة على هاتفك عند الموافقة.</div>
+      <a href="index.html" class="btn-primary" style="display:inline-block;padding:14px 36px;font-size:16px">العودة للرئيسية</a>
+    </div>
+
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script>
+// Populate selects
+const catSel = document.getElementById('bizCat');
+DB.categories.forEach(c => {
+  const o = document.createElement('option');
+  o.value = c.id; o.textContent = c.icon + ' ' + c.name;
+  catSel.appendChild(o);
+});
+
+const govSel = document.getElementById('bizGov');
+DB.governorates.forEach(g => {
+  const o = document.createElement('option');
+  o.value = g.id; o.textContent = g.name;
+  govSel.appendChild(o);
+});
+
+function updateAreas() {
+  const govId = document.getElementById('bizGov').value;
+  const areaSel = document.getElementById('bizArea');
+  areaSel.innerHTML = '<option value="">اختر المنطقة</option>';
+  const gov = DB.governorates.find(g => g.id === govId);
+  if (gov && gov.areas.length) {
+    gov.areas.forEach(a => {
+      const o = document.createElement('option');
+      o.value = a.id; o.textContent = a.name;
+      areaSel.appendChild(o);
+    });
+    areaSel.disabled = false;
+  } else {
+    areaSel.disabled = true;
+  }
+}
+
+function goStep(n) {
+  [1,2,3,'success'].forEach(s => document.getElementById('step'+s) && (document.getElementById('step'+s).style.display = 'none'));
+  document.getElementById('step'+n).style.display = 'block';
+  // Update step indicators
+  for (let i = 1; i <= 3; i++) {
+    const circle = document.getElementById('sc'+i);
+    const label = document.getElementById('sl'+i);
+    const con = document.getElementById('con'+i);
+    if (!circle) continue;
+    if (i < n) { circle.classList.add('done'); circle.classList.remove('active'); circle.textContent = '✓'; }
+    else if (i === n) { circle.classList.add('active'); circle.classList.remove('done'); circle.textContent = i; }
+    else { circle.classList.remove('done','active'); circle.textContent = i; }
+    if (label) { label.classList.toggle('active', i === n); }
+    if (con) { con.classList.toggle('done', i < n); }
+  }
+}
+
+function step1Next() {
+  if (!document.getElementById('bizName').value.trim()) return showToast('⚠️ أدخل اسم النشاط التجاري');
+  if (!document.getElementById('bizCat').value) return showToast('⚠️ اختر تصنيف نشاطك');
+  if (!document.getElementById('bizGov').value) return showToast('⚠️ اختر المحافظة');
+  goStep(2);
+}
+
+function step2Next() {
+  if (!document.getElementById('ownerName').value.trim()) return showToast('⚠️ أدخل اسم المسؤول');
+  if (!document.getElementById('bizPhone').value.trim()) return showToast('⚠️ أدخل رقم الهاتف');
+  const pass = document.getElementById('ownerPass').value;
+  const pass2 = document.getElementById('ownerPass2').value;
+  if (pass.length < 8) return showToast('⚠️ كلمة المرور يجب أن تكون 8 أحرف على الأقل');
+  if (pass !== pass2) return showToast('⚠️ كلمتا المرور غير متطابقتين');
+
+  // Build summary
+  const catName = document.getElementById('bizCat').options[document.getElementById('bizCat').selectedIndex]?.text || '';
+  const govName = document.getElementById('bizGov').options[document.getElementById('bizGov').selectedIndex]?.text || '';
+  document.getElementById('summaryContent').innerHTML = `
+    <div>🏪 <strong>الاسم:</strong> ${document.getElementById('bizName').value}</div>
+    <div>📂 <strong>التصنيف:</strong> ${catName}</div>
+    <div>📍 <strong>الموقع:</strong> ${govName}</div>
+    <div>📞 <strong>الهاتف:</strong> ${document.getElementById('bizPhone').value}</div>
+    <div>👤 <strong>المسؤول:</strong> ${document.getElementById('ownerName').value}</div>`;
+  document.getElementById('verifyPhone').textContent = document.getElementById('bizPhone').value;
+  goStep(3);
+}
+
+function sendFinalOTP() {
+  const phone = document.getElementById('bizPhone').value.trim() || document.getElementById('verifyPhone').textContent;
+  showToast('📱 تم إرسال رمز التحقق إلى ' + phone);
+}
+
+function submitBusiness() {
+  const otp = document.getElementById('finalOTP').value.trim();
+  if (!otp) return showToast('⚠️ أدخل رمز التحقق أو اضغط "إرسال رمز" أولاً');
+  if (!document.getElementById('termsCheck').checked) return showToast('⚠️ يجب الموافقة على الشروط');
+  document.getElementById('step3').style.display = 'none';
+  document.getElementById('success').style.display = 'block';
+}
+
+goStep(1);
+</script>
+</body>
+</html>

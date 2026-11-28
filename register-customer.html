@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تسجيل زبون جديد – TrustJo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <span class="logo-text">TrustJo</span>
+    </a>
+  </div>
+</nav>
+
+<div class="form-page">
+  <div class="form-box">
+    <div style="text-align:center;margin-bottom:28px">
+      <div style="font-size:40px;margin-bottom:8px">👤</div>
+      <div class="form-title">إنشاء حساب زبون</div>
+      <div class="form-sub">سجّل مجاناً وابدأ بقراءة وكتابة التقييمات</div>
+    </div>
+
+    <div id="step1">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">الاسم الأول</label>
+          <input type="text" class="form-input" id="firstName" placeholder="محمد">
+        </div>
+        <div class="form-group">
+          <label class="form-label">الاسم الأخير</label>
+          <input type="text" class="form-input" id="lastName" placeholder="العلي">
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">رقم الهاتف</label>
+        <input type="tel" class="form-input" id="phone" placeholder="07X XXX XXXX">
+        <div class="form-hint">سيُستخدم للتحقق بـ OTP ومنع التقييمات المكررة</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">البريد الإلكتروني (اختياري)</label>
+        <input type="email" class="form-input" id="email" placeholder="email@example.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">كلمة المرور</label>
+        <input type="password" class="form-input" id="pass" placeholder="8 أحرف على الأقل">
+      </div>
+      <div class="form-group">
+        <label class="form-label">تأكيد كلمة المرور</label>
+        <input type="password" class="form-input" id="pass2" placeholder="أعد كتابة كلمة المرور">
+      </div>
+      <div class="form-group">
+        <label class="form-label">المحافظة</label>
+        <select class="form-select" id="gov">
+          <option value="">اختر محافظتك</option>
+        </select>
+      </div>
+      <div class="checkbox-row" style="margin-bottom:20px">
+        <input type="checkbox" id="terms">
+        <label for="terms">أوافق على <a href="#" style="color:#1D6EBF">شروط الاستخدام</a> وسياسة التقييمات الموثوقة</label>
+      </div>
+      <button class="form-btn" onclick="step1Next()">التالي – التحقق برقم الهاتف</button>
+    </div>
+
+    <div id="step2" style="display:none">
+      <div style="text-align:center;padding:16px 0 32px">
+        <div style="font-size:48px;margin-bottom:16px">📱</div>
+        <div style="font-size:20px;font-weight:800;margin-bottom:8px">تحقق من رقم هاتفك</div>
+        <div style="color:#6B7280;font-size:15px">تم إرسال رمز مكوّن من 6 أرقام إلى<br><strong id="confirmPhone"></strong></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" style="text-align:center;display:block">رمز التحقق</label>
+        <input type="text" class="form-input" id="otp" maxlength="6" placeholder="XXXXXX" style="text-align:center;letter-spacing:8px;font-size:24px;font-weight:700">
+      </div>
+      <button class="form-btn" onclick="verifyAndCreate()">تحقق وأنشئ الحساب</button>
+      <div style="text-align:center;margin-top:16px">
+        <button onclick="resendOTP()" style="background:none;border:none;color:#1D6EBF;cursor:pointer;font-size:14px;font-family:'Tajawal',sans-serif">لم يصلك الرمز؟ أعد الإرسال</button>
+      </div>
+    </div>
+
+    <div id="step3" style="display:none;text-align:center;padding:32px 0">
+      <div style="font-size:64px;margin-bottom:16px">🎉</div>
+      <div style="font-size:24px;font-weight:800;margin-bottom:8px">مرحباً بك في TrustJo!</div>
+      <div style="color:#6B7280;margin-bottom:28px">تم إنشاء حسابك بنجاح. يمكنك الآن قراءة وكتابة التقييمات.</div>
+      <a href="index.html" class="btn-primary" style="display:inline-block;padding:14px 36px;font-size:16px">ابدأ الاستكشاف</a>
+    </div>
+
+    <div class="form-footer" id="loginLink">لديك حساب بالفعل؟ <a href="login.html">تسجيل الدخول</a></div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script>
+// Populate governorates
+const govSel = document.getElementById('gov');
+DB.governorates.forEach(g => {
+  const o = document.createElement('option');
+  o.value = g.id; o.textContent = g.name;
+  govSel.appendChild(o);
+});
+
+function step1Next() {
+  const fname = document.getElementById('firstName').value.trim();
+  const phone = document.getElementById('phone').value.trim();
+  const pass = document.getElementById('pass').value;
+  const pass2 = document.getElementById('pass2').value;
+  const terms = document.getElementById('terms').checked;
+
+  if (!fname || !phone) return showToast('⚠️ أدخل اسمك ورقم هاتفك');
+  if (pass.length < 8) return showToast('⚠️ كلمة المرور يجب أن تكون 8 أحرف على الأقل');
+  if (pass !== pass2) return showToast('⚠️ كلمتا المرور غير متطابقتين');
+  if (!terms) return showToast('⚠️ يجب الموافقة على الشروط');
+
+  document.getElementById('step1').style.display = 'none';
+  document.getElementById('step2').style.display = 'block';
+  document.getElementById('confirmPhone').textContent = phone;
+  document.getElementById('loginLink').style.display = 'none';
+  showToast('📱 تم إرسال رمز التحقق إلى ' + phone);
+}
+
+function verifyAndCreate() {
+  const otp = document.getElementById('otp').value.trim();
+  if (otp.length < 4) return showToast('⚠️ أدخل رمز التحقق');
+  document.getElementById('step2').style.display = 'none';
+  document.getElementById('step3').style.display = 'block';
+}
+
+function resendOTP() {
+  document.getElementById('otp').value = '';
+  showToast('📱 تم إعادة إرسال الرمز');
+}
+</script>
+</body>
+</html>
