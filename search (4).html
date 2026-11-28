@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نتائج البحث – TrustJo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <span class="logo-text">TrustJo</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">الرئيسية</a>
+      <a href="search.html" class="nav-link" style="color:#1D6EBF;font-weight:700">البحث</a>
+    </div>
+    <div class="nav-actions">
+      <a href="register-business.html" class="btn-ghost">أضف نشاطك التجاري</a>
+      <a href="login.html" class="btn-primary">تسجيل الدخول</a>
+    </div>
+  </div>
+</nav>
+
+<!-- SEARCH HEADER -->
+<div class="search-page-header">
+  <div class="search-page-inner">
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+      <div class="search-mini-bar" style="flex:1;min-width:260px">
+        <div class="search-mini-input">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="#9CA3AF"><path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd"/></svg>
+          <input type="text" id="searchInput" placeholder="ما نوع الخدمة اللي تبحث عنها؟">
+        </div>
+        <select id="govSelect" style="border:none;outline:none;font-size:14px;color:#6B7280;background:#F7F8FA;padding:0 14px;cursor:pointer;border-right:1px solid #E5E8EF;font-family:'Tajawal',sans-serif">
+          <option value="">كل الأردن</option>
+        </select>
+        <button class="search-mini-btn" onclick="doSearch()">بحث</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RESULTS LAYOUT -->
+<div class="results-layout">
+  <!-- FILTERS -->
+  <aside class="filters-panel">
+    <div class="filter-card">
+      <div class="filter-title">التصنيف</div>
+      <div id="categoryFilters"></div>
+    </div>
+    <div class="filter-card">
+      <div class="filter-title">التقييم</div>
+      <div class="filter-option"><input type="checkbox" id="r5" value="5" onchange="applyFilters()"><label for="r5">⭐⭐⭐⭐⭐ فقط (5)</label></div>
+      <div class="filter-option"><input type="checkbox" id="r4" value="4" onchange="applyFilters()"><label for="r4">⭐⭐⭐⭐ وأكثر (4+)</label></div>
+      <div class="filter-option"><input type="checkbox" id="r3" value="3" onchange="applyFilters()"><label for="r3">⭐⭐⭐ وأكثر (3+)</label></div>
+    </div>
+    <div class="filter-card">
+      <div class="filter-title">خيارات أخرى</div>
+      <div class="filter-option"><input type="checkbox" id="fVerified" onchange="applyFilters()"><label for="fVerified">موثق فقط</label></div>
+      <div class="filter-option"><input type="checkbox" id="fPremium" onchange="applyFilters()"><label for="fPremium">عضوية مميزة</label></div>
+    </div>
+    <div class="filter-card">
+      <div class="filter-title">المحافظة</div>
+      <div id="govFilters"></div>
+    </div>
+  </aside>
+
+  <!-- RESULTS -->
+  <main>
+    <div class="results-header">
+      <div class="results-count" id="resultsCount">جاري البحث...</div>
+      <select class="sort-select" id="sortSelect" onchange="applyFilters()">
+        <option value="rating">الأعلى تقييماً</option>
+        <option value="reviews">الأكثر تقييمات</option>
+        <option value="name">الاسم أ–ي</option>
+      </select>
+    </div>
+    <div id="resultsList" class="results-list"></div>
+    <div id="noResults" style="display:none;text-align:center;padding:64px 32px">
+      <div style="font-size:48px;margin-bottom:16px">🔍</div>
+      <div style="font-size:20px;font-weight:700;margin-bottom:8px">لا توجد نتائج حالياً</div>
+      <div style="color:#6B7280;margin-bottom:8px">الموقع في مرحلة الإطلاق — سيتم إضافة المزيد من مقدمي الخدمات قريباً</div>
+      <div style="color:#6B7280;margin-bottom:24px">حاول إزالة بعض الفلاتر أو البحث بكلمة مختلفة</div>
+      <a href="index.html" class="btn-primary">العودة للرئيسية</a>
+    </div>
+  </main>
+</div>
+
+<script src="data.js"></script>
+<script>
+let currentResults = [];
+
+function init() {
+  // Build governorate select
+  const govSel = document.getElementById('govSelect');
+  DB.governorates.forEach(g => {
+    const o = document.createElement('option');
+    o.value = g.id; o.textContent = g.name;
+    govSel.appendChild(o);
+  });
+
+  // Build category filters — grouped
+  const catDiv = document.getElementById('categoryFilters');
+  const groups = [
+    { label: '🏥 الصحة', ids: ['doctors','dentists','pharmacy','physio','labs','nursing','optical','nutrition'] },
+    { label: '⚖️ القانون والمال', ids: ['lawyers','accountants','banks','notary'] },
+    { label: '📚 التعليم', ids: ['tutors','nurseries','training-centers','quran'] },
+    { label: '🏗️ البناء والصيانة', ids: ['electricians','plumbers','construction','ac','cleaners','pest-control','furniture','landscaping','elevators'] },
+    { label: '🚗 السيارات', ids: ['mechanics','car-wash','car-rental','towing'] },
+    { label: '✂️ التجميل', ids: ['barbers'] },
+    { label: '🍽️ الغذاء', ids: ['restaurants','bakery','grocery','water-delivery'] },
+    { label: '💻 التقنية', ids: ['tech-repair','designers','networks'] },
+    { label: '🏠 العقارات', ids: ['real-estate','interior-design','architecture'] },
+    { label: '🐾 الحيوانات', ids: ['vets','pet-supplies'] },
+    { label: '🚚 النقل', ids: ['transport'] },
+    { label: '🎉 المناسبات', ids: ['events'] },
+    { label: '👕 متفرقة', ids: ['laundry','tailors','printing','security','translation','hr','insurance'] }
+  ];
+
+  groups.forEach(g => {
+    const groupEl = document.createElement('div');
+    groupEl.style.cssText = 'margin-bottom:4px';
+    const header = document.createElement('div');
+    header.style.cssText = 'font-size:12px;font-weight:700;color:#374151;padding:6px 0 2px;cursor:pointer;user-select:none;display:flex;justify-content:space-between;align-items:center';
+    header.innerHTML = `<span>${g.label}</span><span class="group-arrow" style="transition:transform 0.2s">▾</span>`;
+    const body = document.createElement('div');
+    body.style.cssText = 'display:none;padding-right:4px';
+    header.onclick = () => {
+      const isOpen = body.style.display !== 'none';
+      body.style.display = isOpen ? 'none' : 'block';
+      header.querySelector('.group-arrow').style.transform = isOpen ? '' : 'rotate(180deg)';
+    };
+    g.ids.forEach(id => {
+      const cat = DB.categories.find(c => c.id === id);
+      if (!cat) return;
+      body.innerHTML += `<div class="filter-option"><input type="checkbox" id="fc_${cat.id}" value="${cat.id}" onchange="applyFilters()"><label for="fc_${cat.id}">${cat.icon} ${cat.name}</label></div>`;
+    });
+    groupEl.appendChild(header);
+    groupEl.appendChild(body);
+    catDiv.appendChild(groupEl);
+  });
+
+  // Build gov filters
+  const govDiv = document.getElementById('govFilters');
+  DB.governorates.forEach(g => {
+    govDiv.innerHTML += `<div class="filter-option"><input type="checkbox" id="fg_${g.id}" value="${g.id}" onchange="applyFilters()"><label for="fg_${g.id}">${g.name}</label></div>`;
+  });
+
+  // Read URL params
+  const params = new URLSearchParams(location.search);
+  const q = params.get('q') || '';
+  const gov = params.get('gov') || '';
+  const cat = params.get('cat') || '';
+
+  document.getElementById('searchInput').value = q;
+  if (gov) {
+    govSel.value = gov;
+    const govCb = document.getElementById('fg_' + gov);
+    if (govCb) govCb.checked = true;
+  }
+  if (cat) {
+    const catCb = document.getElementById('fc_' + cat);
+    if (catCb) {
+      catCb.checked = true;
+      // فتح المجموعة — الـ checkbox داخل filter-option داخل body داخل groupEl
+      const filterOption = catCb.parentElement; // div.filter-option
+      const body = filterOption ? filterOption.parentElement : null; // div body
+      if (body) {
+        body.style.display = 'block';
+        const groupEl = body.parentElement; // div groupEl
+        if (groupEl) {
+          const header = groupEl.querySelector('div:first-child');
+          if (header) {
+            const arrow = header.querySelector('.group-arrow');
+            if (arrow) arrow.style.transform = 'rotate(180deg)';
+          }
+        }
+      }
+    }
+  }
+
+  // Enter key
+  document.getElementById('searchInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') doSearch();
+  });
+
+  applyFilters();
+}
+
+function doSearch() {
+  const q = document.getElementById('searchInput').value.trim();
+  const gov = document.getElementById('govSelect').value;
+  const params = new URLSearchParams();
+  if (q) params.set('q', q);
+  if (gov) params.set('gov', gov);
+  history.replaceState(null, '', '?' + params.toString());
+  applyFilters();
+}
+
+function applyFilters() {
+  const q = document.getElementById('searchInput').value.trim();
+  const govSel = document.getElementById('govSelect').value;
+
+  // Category checkboxes
+  const checkedCats = Array.from(document.querySelectorAll('[id^="fc_"]:checked')).map(el => el.value);
+  // Gov checkboxes
+  const checkedGovs = Array.from(document.querySelectorAll('[id^="fg_"]:checked')).map(el => el.value);
+  // Rating
+  const checkedRatings = Array.from(document.querySelectorAll('#r3:checked,#r4:checked,#r5:checked')).map(el => parseFloat(el.value));
+  const minRating = checkedRatings.length ? Math.min(...checkedRatings) : 0;
+  const verifiedOnly = document.getElementById('fVerified').checked;
+  const premiumOnly = document.getElementById('fPremium').checked;
+  const sort = document.getElementById('sortSelect').value;
+
+  let results = DB.businesses.filter(b => {
+    const qLow = q.toLowerCase();
+    const matchQ = !q || b.name.includes(qLow) || b.specialty.includes(qLow) || (getCategory(b.category)?.name || '').includes(qLow) || b.category.includes(qLow);
+    const matchG = (!govSel || b.governorate === govSel) && (!checkedGovs.length || checkedGovs.includes(b.governorate));
+    const matchC = !checkedCats.length || checkedCats.includes(b.category);
+    const matchR = b.rating >= minRating;
+    const matchV = !verifiedOnly || b.verified;
+    const matchP = !premiumOnly || b.premium;
+    return matchQ && matchG && matchC && matchR && matchV && matchP;
+  });
+
+  // Sort
+  if (sort === 'rating') results.sort((a,b) => b.rating - a.rating);
+  else if (sort === 'reviews') results.sort((a,b) => b.reviewCount - a.reviewCount);
+  else results.sort((a,b) => a.name.localeCompare(b.name, 'ar'));
+
+  currentResults = results;
+  renderResults();
+}
+
+function renderResults() {
+  const list = document.getElementById('resultsList');
+  const none = document.getElementById('noResults');
+  const count = document.getElementById('resultsCount');
+
+  if (currentResults.length === 0) {
+    list.style.display = 'none';
+    none.style.display = 'block';
+    count.textContent = 'لا توجد نتائج';
+    return;
+  }
+
+  list.style.display = 'flex';
+  none.style.display = 'none';
+  const q = document.getElementById('searchInput').value.trim();
+  count.textContent = `${currentResults.length} نتيجة${q ? ' لـ "' + q + '"' : ''}`;
+  list.innerHTML = currentResults.map(b => resultCard(b)).join('');
+}
+
+init();
+</script>
+</body>
+</html>
